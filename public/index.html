@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Se7image | Technicien image et son – Captation, régie live, prise de son</title>
+<meta name="description" content="Se7image, production audiovisuelle par Luis Alcobia, plus de 30 ans d’expérience, en France et en Europe : captation vidéo HD, enregistrement audio multi-pistes, conférences, concerts, interviews, podcasts vidéo, photographie professionnelle et formation.">
+<meta name="author" content="Luis Alcobia">
+<link rel="canonical" href="https://round-firefly-b1bf.se7image.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Se7image | Technicien image et son">
+<meta property="og:description" content="Production audiovisuelle : captation vidéo HD, enregistrement audio multi-pistes, conférences, concerts, interviews, podcasts vidéo. Plus de 30 ans d’expérience, en France et en Europe.">
+<meta property="og:url" content="https://round-firefly-b1bf.se7image.workers.dev/">
+<meta property="og:image" content="https://round-firefly-b1bf.se7image.workers.dev/images/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo se7image prod, captation et réalisation audiovisuelle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://round-firefly-b1bf.se7image.workers.dev/images/apercu.jpg">
+<meta name="theme-color" content="#0f1115">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Studio Se7image","url":"https://round-firefly-b1bf.se7image.workers.dev/","founder":{"@type":"Person","name":"Luis Alcobia"},"email":"se7image@live.fr","telephone":"+33637364346","description":"Production audiovisuelle : captation vidéo HD, enregistrement audio multi-pistes, conférences, concerts, interviews, podcasts vidéo, photographie professionnelle et formation.","areaServed":["France","Europe"]}
+</script>
+<style>
+:root{--bg-dark:#0f1115;--bg-card:#181b21;--bg-alt:#13161b;--line:#2a2e37;--accent:#00d2ff;--accent-hover:#00a8cc;--rec-red:#ff3b30;--text-main:#f0f2f5;--text-muted:#9ba1a6}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg-dark);color:var(--text-main);line-height:1.6}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#000;padding:8px 14px;border-radius:4px;z-index:300}
+.skip:focus{left:8px}
+
+/* Header */
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 5%;background:rgba(15,17,21,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;backdrop-filter:blur(6px)}
+.logo{font-size:1.3rem;font-weight:bold;letter-spacing:1px;text-decoration:none;color:var(--text-main)}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+nav a{color:var(--text-main);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+.btn-contact{background:var(--accent);color:#000;padding:10px 20px;border-radius:5px;text-decoration:none;font-weight:bold;transition:background .3s;border:0;cursor:pointer;font-size:1rem}
+nav a.btn-contact{color:#000}
+.btn-contact:hover,nav a.btn-contact:hover{background:var(--accent-hover);color:#000}
+.menu-toggle{display:none;background:none;border:1px solid #363b47;color:var(--text-main);padding:8px 12px;border-radius:5px;font-size:1.1rem;cursor:pointer}
+
+/* Hero + moniteur */
+.hero{max-width:1100px;margin:40px auto;padding:0 20px;text-align:center}
+.hero-logo{display:block;width:min(420px,80%);height:auto;margin:0 auto 26px}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:10px;line-height:1.2}
+.hero p{color:var(--text-muted);font-size:1.1rem;margin:0 auto 30px;max-width:62ch}
+.tv-monitor{background:#000;border:12px solid #232730;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.8);overflow:hidden;max-width:900px;margin:0 auto}
+.tv-top-bar{background:#14171d;padding:8px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-family:monospace;font-size:.85rem;color:var(--text-muted);border-bottom:1px solid var(--line)}
+.rec-indicator{display:flex;align-items:center;gap:8px;color:var(--rec-red);font-weight:bold}
+.rec-dot{width:10px;height:10px;background:var(--rec-red);border-radius:50%;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.video-wrapper{position:relative;padding-bottom:56.25%;height:0;background:#050607}
+.video-wrapper iframe,.video-wrapper video,.no-signal{position:absolute;inset:0;width:100%;height:100%;border:none}
+.video-wrapper video{display:none;background:#000;object-fit:contain}
+.no-signal{display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-muted);font-family:monospace;background:repeating-linear-gradient(0deg,#0a0b0e 0 3px,#101217 3px 6px)}
+.no-signal strong{color:var(--text-main);font-size:1.1rem}
+.video-wrapper.empty iframe,.video-wrapper.empty video{display:none}
+.video-wrapper.empty .no-signal{display:flex}
+.channel-selector{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:15px;background:#14171d;border-top:1px solid var(--line)}
+.channel-btn{background:#232730;color:var(--text-main);border:1px solid #363b47;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:.9rem;transition:all .2s}
+.channel-btn:hover,.channel-btn.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:bold}
+
+/* Sections */
+section{max-width:1100px;margin:80px auto;padding:0 20px}
+section>h2{text-align:center;margin-bottom:12px;font-size:clamp(1.5rem,3.5vw,2rem)}
+.lead{text-align:center;color:var(--text-muted);max-width:60ch;margin:0 auto 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.card{background:var(--bg-card);padding:25px;border-radius:8px;border:1px solid var(--line)}
+.card h3{color:var(--accent);margin-bottom:12px}
+.card p{color:var(--text-muted);font-size:.95rem}
+
+/* À propos */
+.about{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:40px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:8px;border:1px dashed #363b47;background:var(--bg-card);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--text-muted);font-size:.9rem;padding:20px}
+.portrait:has(img){padding:0;border:0;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:8px}
+.about h2{text-align:left}
+.about p{color:var(--text-muted);margin-bottom:14px;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:22px}
+.facts div{display:grid;border-left:3px solid var(--accent);padding-left:14px}
+.facts strong{font-size:1.25rem}
+.facts span{color:var(--text-muted);font-size:.9rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{border:1px solid #363b47;border-radius:20px;padding:4px 14px;font-size:.85rem}
+
+/* Réalisations */
+.project{display:flex;flex-direction:column;gap:10px}
+.project .meta{font-size:.85rem;color:var(--text-muted)}
+.project .thumb{aspect-ratio:16/9;border-radius:6px;background:#0a0b0e;border:1px dashed #363b47;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.85rem}
+.project .thumb img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+
+/* Galerie */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gallery figure{aspect-ratio:4/3;background:var(--bg-card);border:1px dashed #363b47;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.85rem}
+.gallery figure.wide{grid-column:span 2}
+.gallery{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.gallery figure{position:relative;border:0}
+.gallery figure button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:.85rem;pointer-events:none}
+dialog#lightbox{background:transparent;border:0;padding:0;max-width:96vw;max-height:96vh;margin:auto}
+dialog#lightbox::backdrop{background:rgba(0,0,0,.88)}
+dialog#lightbox img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cursor:zoom-out}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+
+.badge{display:inline-block;background:var(--accent);color:#000;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;padding:3px 12px;border-radius:20px;vertical-align:middle;margin-right:8px}
+.soon{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.soon .card{display:flex;gap:14px;align-items:flex-start}
+.soon .num{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);font-weight:bold;display:flex;align-items:center;justify-content:center}
+.soon .card p{color:var(--text-main)}
+/* Contact */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:40px}
+.contact-info p{margin-bottom:10px}
+.contact-info a{text-decoration:none}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:.9rem;color:var(--text-muted)}
+input,select,textarea{background:var(--bg-card);color:var(--text-main);border:1px solid #363b47;border-radius:5px;padding:11px 12px;font-size:1rem}
+textarea{min-height:140px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.form-note{font-size:.85rem;color:var(--text-muted)}
+
+footer{background:#0a0b0e;text-align:center;padding:40px 20px;margin-top:60px;border-top:1px solid var(--line);color:#6b7177;font-size:.85rem}
+
+@media(max-width:820px){
+  .menu-toggle{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;background:var(--bg-dark);border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;align-items:stretch;gap:0;padding:10px 5% 20px}
+  nav li a{display:block;padding:12px 0}
+  nav a.btn-contact{text-align:center;margin-top:8px}
+  .about,.contact-wrap{grid-template-columns:1fr}
+  .about h2{text-align:center}
+  .portrait{max-width:260px;margin:0 auto}
+  .gallery figure.wide{grid-column:auto}
+  .tv-monitor{border-width:6px}
+  .tv-top-bar{justify-content:center;text-align:center}
+  section{margin:60px auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rec-dot{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header>
+  <a class="logo" href="#top">STUDIO <span>se7image</span></a>
+  <button class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">☰</button>
+  <nav id="menu" aria-label="Navigation principale">
+    <ul>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li hidden><a href="#realisations">Réalisations</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#bientot">Bientôt</a></li>
+      <li><a href="#contact" class="btn-contact">Me contacter</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+<div id="top"></div>
+<section class="hero" style="margin-top:40px">
+  <img class="hero-logo" src="images/logo-se7image-blanc.png" alt="Logo se7image prod : captation et réalisation audiovisuelle" width="1000" height="343">
+  <h1>Technicien des métiers de l’image et du son</h1>
+  <p>Captation vidéo, prise de son, régie live et post-production pour vos projets audiovisuels.</p>
+
+  <div class="tv-monitor">
+    <div class="tv-top-bar">
+      <div class="rec-indicator"><div class="rec-dot"></div> ON AIR / DÉMO</div>
+      <div id="channel-title">CH 01 - BANDE DÉMO GÉNÉRALE</div>
+      <div>1080p / 48kHz</div>
+    </div>
+    <div class="video-wrapper empty" id="screen">
+      <iframe id="tv-screen" title="Lecteur vidéo de démonstration" allowfullscreen loading="lazy"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"></iframe>
+      <video id="tv-video" controls playsinline preload="metadata" poster="images/demo-poster.jpg" title="Vidéo de démonstration"></video>
+      <div class="no-signal"><strong>PAS DE SIGNAL</strong><span>Vidéo à ajouter pour cette chaîne</span></div>
+    </div>
+    <div class="channel-selector" id="channels"></div>
+  </div>
+</section>
+
+<section id="competences">
+  <h2>Mes compétences techniques</h2>
+  <div class="grid">
+    <div class="card"><h3>🎥 Captation vidéo HD</h3><p>Tournage multi-caméras en haute définition, avec diffusion possible en direct par liaison 4G ou fibre.</p></div>
+    <div class="card"><h3>🎙️ Son &amp; enregistrement</h3><p>Enregistrement audio multi-pistes, prise de son directe (perche, HF), sonorisation et mixage.</p></div>
+    <div class="card"><h3>🎛️ Événements &amp; diffusion</h3><p>Colloques, conférences, séminaires, concerts, défilés, webs TV et radio. Diffusion en direct sur les réseaux sociaux (Facebook Live, YouTube Live) ou un site dédié, par IP, Wi-Fi ou réseaux mobiles 4G/5G.</p></div>
+    <div class="card"><h3>💬 Interviews &amp; podcasts vidéo</h3><p>Interviews, témoignages, podcasts vidéo et sessions de casting, filmés et enregistrés dans de bonnes conditions.</p></div>
+    <div class="card"><h3>📸 Visuel &amp; photographie</h3><p>Visuels publicitaires et photographie professionnelle pour valoriser votre activité.</p></div>
+    <div class="card"><h3>🎓 Formation audiovisuelle</h3><p>Transmission des bases de l’image et du son pour vos équipes ou vos projets.</p></div>
+  </div>
+</section>
+
+<section id="apropos">
+  <div class="about">
+    <div class="portrait">
+      <img src="images/portrait.jpg" width="900" height="1200" loading="lazy" alt="Le technicien en régie devant ses moniteurs pendant une captation de concert">
+    </div>
+    <div>
+      <h2>À propos</h2>
+      <p>Je suis Luis Alcobia, technicien des métiers de l’image et du son. Avec Se7image, je propose de la production audiovisuelle : captation vidéo HD, enregistrement audio multi-pistes, interviews, podcasts vidéo, photographie professionnelle et formation, du repérage jusqu’au rendu final.</p>
+      <p>Plus de 30 ans d’expérience dans la télévision, la radio, l’événementiel, les salles de concert et les entreprises. J’interviens dans toute la France et en Europe.</p>
+      <div class="facts">
+        <div><strong>30+ ans</strong><span>d’expérience</span></div>
+        <div><strong>France &amp; Europe</strong><span>zone d’intervention</span></div>
+      </div>
+      <div class="tags"><span>Conférences</span><span>Séminaires</span><span>Concerts</span><span>Webs TV &amp; radio</span><span>Podcasts vidéo</span><span>Interviews</span><span>Photographie</span><span>Formation</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="realisations" hidden>
+  <h2>Réalisations</h2>
+  <p class="lead">Une sélection de projets récents. Chaque fiche peut renvoyer vers la vidéo complète.</p>
+  <div class="grid">
+    <!-- Dupliquez une carte par projet. Remplacez la vignette par une <img>. -->
+    <article class="card project">
+      <div class="thumb">Vignette du projet</div>
+      <h3>[Titre du projet 1]</h3>
+      <p class="meta">Captation · [Lieu] · [Année]</p>
+      <p>[Décrivez en une ou deux phrases votre rôle et le matériel utilisé.]</p>
+    </article>
+    <article class="card project">
+      <div class="thumb">Vignette du projet</div>
+      <h3>[Titre du projet 2]</h3>
+      <p class="meta">Régie son · [Lieu] · [Année]</p>
+      <p>[Décrivez en une ou deux phrases votre rôle et le matériel utilisé.]</p>
+    </article>
+    <article class="card project">
+      <div class="thumb">Vignette du projet</div>
+      <h3>[Titre du projet 3]</h3>
+      <p class="meta">Streaming live · [Lieu] · [Année]</p>
+      <p>[Décrivez en une ou deux phrases votre rôle et le matériel utilisé.]</p>
+    </article>
+  </div>
+</section>
+
+<section id="galerie">
+  <h2>Galerie</h2>
+  <p class="lead">Coulisses, tournages et installations.</p>
+  <div class="gallery">
+    <figure><button type="button" data-full="images/galerie-regie.jpg" aria-label="Agrandir : régie mobile multi-caméras"><img src="images/galerie-regie.jpg" alt="Régie mobile multi-caméras : trois smartphones en caméras, tablette de mixage vidéo et console Roland AeroCaster" loading="lazy" style="object-position:50% 4%"></button><figcaption>Régie mobile multi-caméras</figcaption></figure>
+    <figure><button type="button" data-full="images/galerie-interview.jpg" aria-label="Agrandir : tournage d’une interview"><img src="images/galerie-interview.jpg" alt="Tournage d’une interview en extérieur avec une caméra d’épaule" loading="lazy"></button><figcaption>Tournage d’une interview · Photo : Mario Cantarinha</figcaption></figure>
+    <figure><button type="button" data-full="images/galerie-micros.jpg" aria-label="Agrandir : micros HF"><img src="images/galerie-micros.jpg" alt="Valise de récepteurs HF avec micros-cravates et micros main" loading="lazy" style="object-position:50% 55%"></button><figcaption>Micros HF : cravates et micros main</figcaption></figure>
+  </div>
+  <dialog id="lightbox" aria-label="Photo agrandie"><img alt=""></dialog>
+</section>
+
+<section id="bientot">
+  <h2><span class="badge">Bientôt</span> Un lieu d’enregistrement et de transmission en ligne</h2>
+  <p class="lead">Un nouvel espace d’enregistrement et de transmission vidéo-audio sur le net, avec quatre objectifs.</p>
+  <div class="grid soon">
+    <div class="card"><span class="num">1</span><p>Inciter les jeunes à découvrir l’art audiovisuel.</p></div>
+    <div class="card"><span class="num">2</span><p>Suivre des cours audio et vidéo.</p></div>
+    <div class="card"><span class="num">3</span><p>Créer une chaîne sur le net pour faire connaître les événements, les foires et les fêtes.</p></div>
+    <div class="card"><span class="num">4</span><p>Créer des programmes : actualités, sports, musique, émissions diverses.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Un projet de tournage ou de captation ?</h2>
+  <p class="lead">Disponible pour vos prestations techniques et collaborations. Décrivez votre projet, je vous réponds rapidement.</p>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p>📧 <a href="mailto:se7image@live.fr">se7image@live.fr</a></p>
+      <p>📞 <a href="tel:+33637364346">06 37 36 43 46</a></p>
+    </div>
+    <form id="contactForm" novalidate>
+      <label>Nom
+        <input type="text" name="nom" autocomplete="name" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label>Type de projet
+        <select name="type">
+          <option>Captation vidéo</option>
+          <option>Prise de son / sonorisation</option>
+          <option>Régie live / streaming</option>
+          <option>Interview / podcast vidéo</option>
+          <option>Photographie / visuel publicitaire</option>
+          <option>Formation audiovisuelle</option>
+          <option>Post-production</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label>Message
+        <textarea name="message" required></textarea>
+      </label>
+      <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn-contact" type="submit">Envoyer le message</button>
+      <p class="form-note" id="formNote" role="status">Le bouton ouvre votre application de messagerie avec le message prêt à envoyer.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 - Luis Alcobia / Se7image - Tous droits réservés
+<p id="visitBox" hidden style="margin-top:8px;font-size:.85rem;color:var(--text-muted)">Visites : <strong id="visitCount" style="color:var(--accent)">0</strong></p>
+</footer>
+
+<script>
+/* ===== Chaînes vidéo =====
+   Deux façons d’alimenter une chaîne :
+   - fichier : chemin d’une vidéo de votre site, ex. 'videos/demo.mp4'
+   - id : identifiant YouTube (la fin de l’adresse après "v=")
+   Laissez les deux vides tant que la vidéo n’est pas prête.
+   - fb : adresse de votre direct (ou vidéo) Facebook PUBLIC, copiée depuis Facebook.
+     La chaîne « CH 07 : Live » n’apparaît que si cette adresse est renseignée.
+     À chaque nouveau direct, remplacez l’adresse par celle du nouveau direct. */
+const channels = [
+  { file: 'videos/demo.mp4', poster: 'images/demo-poster.jpg', title: 'CH 01 - BANDE DÉMO GÉNÉRALE', label: 'CH 01 : Bande démo' },
+  { file: 'videos/condor.mp4', poster: 'images/condor-poster.jpg', title: 'CH 02 - CLIP MUSICAL', label: 'CH 02 : Clip musical' },
+  { file: 'videos/mara-pedro.mp4', poster: 'images/mara-pedro-poster.jpg', title: 'CH 03 - MARA & PEDRO : FADO SORRISO', label: 'CH 03 : Mara & Pedro' },
+  { file: 'videos/elena-correia.mp4', poster: 'images/elena-correia-poster.jpg', title: 'CH 04 - ELENA CORREIA : EU DIGO ADEUS', label: 'CH 04 : Elena Correia' },
+  { file: 'videos/lusibanda.mp4', poster: 'images/lusibanda-poster.jpg', title: 'CH 05 - LUSIBANDA : FÊTE À NEUNEU', label: 'CH 05 : Lusibanda' },
+  { file: 'videos/hugo-manuel.mp4', poster: 'images/hugo-manuel-poster.jpg', title: 'CH 06 - HUGO MANUEL', label: 'CH 06 : Hugo Manuel' },
+  { fb: '', title: 'CH 07 - EN DIRECT', label: '🔴 CH 07 : Live' }
+];
+
+const screenEl = document.getElementById('screen');
+const frame = document.getElementById('tv-screen');
+const video = document.getElementById('tv-video');
+const titleEl = document.getElementById('channel-title');
+const bar = document.getElementById('channels');
+
+function setChannel(i) {
+  const c = channels[i];
+  titleEl.textContent = c.title;
+  video.pause();
+  video.style.display = 'none';
+  frame.style.display = 'none';
+  frame.removeAttribute('src');
+  video.removeAttribute('src');
+  screenEl.classList.remove('empty');
+  if (c.file) {
+    video.src = c.file;
+    if (c.poster) video.poster = c.poster;
+    video.style.display = 'block';
+  } else if (c.fb) {
+    frame.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(c.fb) + '&show_text=false&allowfullscreen=true';
+    frame.style.display = 'block';
+  } else if (c.id) {
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(c.id);
+    frame.style.display = 'block';
+  } else {
+    screenEl.classList.add('empty');
+  }
+  bar.querySelectorAll('.channel-btn').forEach((b, j) => b.classList.toggle('active', j === i));
+}
+
+channels.forEach((c, i) => {
+  if ('fb' in c && !c.fb) return; // pas de live configuré : pas de bouton
+  const b = document.createElement('button');
+  b.className = 'channel-btn';
+  b.type = 'button';
+  b.textContent = c.label;
+  b.addEventListener('click', () => setChannel(i));
+  bar.appendChild(b);
+});
+video.addEventListener('error', () => {
+  if (!video.getAttribute('src')) return;
+  screenEl.classList.add('empty');
+  screenEl.querySelector('.no-signal span').textContent = 'Vidéo introuvable : vérifiez que le dossier "videos" est bien à côté de index.html';
+});
+setChannel(0);
+
+/* ===== Menu mobile ===== */
+const menu = document.getElementById('menu');
+const menuBtn = document.getElementById('menuBtn');
+function toggleMenu(open) {
+  menu.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+}
+menuBtn.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+/* ===== Formulaire (ouvre la messagerie) =====
+   Pour recevoir les messages directement depuis le site, remplacez ce bloc
+   par un service comme Formspree ou Web3Forms. */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, note = document.getElementById('formNote');
+  if (f.site.value) return; // anti-spam
+  if (!f.nom.value.trim() || !f.email.validity.valid || !f.email.value || !f.message.value.trim()) {
+    note.textContent = 'Merci de renseigner votre nom, un email valide et votre message.';
+    note.style.color = '#ff6b60';
+    return;
+  }
+  const subject = 'Demande de devis : ' + f.type.value;
+  const body = f.message.value + '\n\n' + f.nom.value + '\n' + f.email.value;
+  note.style.color = '';
+  note.textContent = 'Votre messagerie s’ouvre : il ne reste qu’à envoyer le message.';
+  location.href = 'mailto:se7image@live.fr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+
+/* ===== Galerie : agrandir une photo ===== */
+const lb = document.getElementById('lightbox');
+document.querySelectorAll('.gallery button').forEach(b => b.addEventListener('click', () => {
+  lb.querySelector('img').src = b.dataset.full;
+  lb.querySelector('img').alt = b.querySelector('img').alt;
+  lb.showModal();
+}));
+lb.addEventListener('click', () => lb.close());
+
+/* ===== Compteur de visites =====
+   Compteur hébergé sur Cloudflare avec le site (src/worker.js, /api/visites).
+   Un visiteur n'est compté qu'une fois par navigateur (mémorisé dans
+   localStorage). Si le compteur est indisponible, il reste simplement caché. */
+(async function () {
+  let dejaCompte = false;
+  try { dejaCompte = localStorage.getItem('se7_visite') === '1'; } catch (e) {}
+  try {
+    const r = await fetch('/api/visites', { method: dejaCompte ? 'GET' : 'POST' });
+    if (!r.ok) return;
+    const d = await r.json();
+    const n = d.count ?? d.value;
+    if (typeof n !== 'number') return;
+    document.getElementById('visitCount').textContent = n.toLocaleString('fr-FR');
+    document.getElementById('visitBox').hidden = false;
+    if (!dejaCompte) { try { localStorage.setItem('se7_visite', '1'); } catch (e) {} }
+  } catch (e) { /* service indisponible : on n'affiche rien */ }
+})();
+</script>
+</body>
+</html>

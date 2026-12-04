@@ -1,0 +1,17 @@
+{
+  // Nom du Worker : le même que le site actuel, il sera donc mis à jour.
+  "name": "studio",
+  "compatibility_date": "2026-12-01",
+  "main": "src/worker.js",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Le petit script src/worker.js ne tourne que pour les vidéos et le compteur.
+    "run_worker_first": ["/videos/*", "/api/*"]
+  },
+  // Compteur de visites (créé automatiquement au premier déploiement).
+  "durable_objects": {
+    "bindings": [{ "name": "COMPTEUR", "class_name": "Compteur" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Compteur"] }]
+}
